@@ -1,0 +1,246 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ------------------------------------------------------------------ design tokens */
+:root {
+  --background: #f5f6f8;
+  --surface: #ffffff;
+  --surface-2: #f0f2f5;
+  --surface-3: #e8ebf0;
+  --border: #e2e6ec;
+  --border-strong: #cdd3dc;
+  --ink: #0d1626;
+  --ink-muted: #556074;
+  --ink-subtle: #8791a2;
+  --primary: #0f6e84;
+  --primary-hover: #0b5a6c;
+  --primary-ink: #ffffff;
+  --primary-soft: #e4f2f5;
+  --ring: #1d8aa3;
+
+  --sidebar: #0c1626;
+  --sidebar-2: #13203a;
+  --sidebar-ink: #ccd5e2;
+  --sidebar-muted: #7d8aa0;
+  --sidebar-accent: #3fb8c9;
+  --sidebar-border: #1b2a44;
+
+  /* status / severity (reserved for SLA + priority; always paired with icon + label) */
+  --critical: #dc3c3d;
+  --critical-ink: #b42324;
+  --critical-soft: #fdecec;
+  --serious: #f18a59;
+  --serious-ink: #a9481b;
+  --serious-soft: #fdf0e9;
+  --warning: #fbb315;
+  --warning-ink: #8a5a00;
+  --warning-soft: #fef6e2;
+  --good: #0aac23;
+  --good-ink: #006c10;
+  --good-soft: #e7f6ea;
+  --info-ink: #1b64be;
+  --info-soft: #e8f1fc;
+
+  /* chart chrome + categorical series (validated reference palette, light) */
+  --chart-grid: #e7e7e7;
+  --chart-axis: #c2c2c2;
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --series-4: #f2a600;
+  --series-5: #ee7fac;
+  --series-6: #008a17;
+  --series-7: #6a4ce2;
+  --series-8: #ec4647;
+
+  --shadow-sm: 0 1px 2px rgb(13 22 38 / 0.05);
+  --shadow-md: 0 1px 2px rgb(13 22 38 / 0.04), 0 4px 16px -4px rgb(13 22 38 / 0.08);
+  --shadow-lg: 0 12px 40px -12px rgb(13 22 38 / 0.28);
+}
+
+.dark {
+  --background: #0a111c;
+  --surface: #0f1826;
+  --surface-2: #142032;
+  --surface-3: #1b2a40;
+  --border: #1e2b3f;
+  --border-strong: #2c3c55;
+  --ink: #e6ebf2;
+  --ink-muted: #9aa6b9;
+  --ink-subtle: #6c7a90;
+  --primary: #3fb8c9;
+  --primary-hover: #5cc7d6;
+  --primary-ink: #04212a;
+  --primary-soft: #0f2c36;
+  --ring: #3fb8c9;
+
+  --sidebar: #070d17;
+  --sidebar-2: #0f1a2c;
+  --sidebar-border: #142136;
+
+  --critical-ink: #f27273;
+  --critical-soft: #2c1416;
+  --serious-ink: #f3a27c;
+  --serious-soft: #2c1b12;
+  --warning-ink: #f8c457;
+  --warning-soft: #2a2110;
+  --good-ink: #53c556;
+  --good-soft: #0f2616;
+  --info-ink: #6aabf1;
+  --info-soft: #102238;
+
+  --chart-grid: #233147;
+  --chart-axis: #3a4b65;
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --series-4: #d28e05;
+  --series-5: #e24d8b;
+  --series-6: #0aac23;
+  --series-7: #9887ef;
+  --series-8: #eb6263;
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-md: 0 1px 2px rgb(0 0 0 / 0.3), 0 6px 20px -6px rgb(0 0 0 / 0.5);
+  --shadow-lg: 0 16px 48px -12px rgb(0 0 0 / 0.7);
+}
+
+@theme inline {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-subtle: var(--ink-subtle);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-ink: var(--primary-ink);
+  --color-primary-soft: var(--primary-soft);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-2: var(--sidebar-2);
+  --color-sidebar-ink: var(--sidebar-ink);
+  --color-sidebar-muted: var(--sidebar-muted);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-critical: var(--critical);
+  --color-critical-ink: var(--critical-ink);
+  --color-critical-soft: var(--critical-soft);
+  --color-serious: var(--serious);
+  --color-serious-ink: var(--serious-ink);
+  --color-serious-soft: var(--serious-soft);
+  --color-warning: var(--warning);
+  --color-warning-ink: var(--warning-ink);
+  --color-warning-soft: var(--warning-soft);
+  --color-good: var(--good);
+  --color-good-ink: var(--good-ink);
+  --color-good-soft: var(--good-soft);
+  --color-info-ink: var(--info-ink);
+  --color-info-soft: var(--info-soft);
+  --shadow-card: var(--shadow-md);
+  --shadow-pop: var(--shadow-lg);
+  --radius-card: 10px;
+}
+
+/* ------------------------------------------------------------------ base */
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "cv11", "ss01";
+  }
+  body {
+    @apply bg-background text-ink font-sans text-[13.5px] leading-[1.5];
+  }
+  * {
+    border-color: var(--border);
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 25%, transparent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  button:focus-visible,
+  a:focus-visible {
+    border-radius: 6px;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+  }
+  .sidebar-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: var(--sidebar-border) transparent;
+  }
+}
+
+/* SLA fuse: animated ember at the burn point for live (unpaused, unfinished) SLAs */
+@keyframes ember {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+.fuse-ember {
+  animation: ember 1.8s ease-in-out infinite;
+}
+
+@keyframes skeleton {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, var(--surface-2) 25%, var(--surface-3) 37%, var(--surface-2) 63%);
+  background-size: 400% 100%;
+  animation: skeleton 1.4s ease infinite;
+}
+
+/* Sign-in page: the one orchestrated moment — fuses burn in once on load. */
+@keyframes fuse-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fuse-grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.login-row {
+  opacity: 0;
+  animation: fuse-in 420ms cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  animation-delay: var(--d, 0ms);
+}
+.login-row > div:last-child > div {
+  transform-origin: left center;
+  animation: fuse-grow 900ms cubic-bezier(0.3, 0.6, 0.1, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Recharts tweaks */
+.recharts-cartesian-axis-tick-value {
+  fill: var(--ink-subtle);
+  font-size: 11px;
+}
+.recharts-tooltip-cursor {
+  fill: color-mix(in oklab, var(--ink) 5%, transparent);
+}
